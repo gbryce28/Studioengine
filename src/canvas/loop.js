@@ -36,8 +36,8 @@ class SketchLoop {
   }
   
   draw() {
-    // Clear canvas with semi-transparent white (creates motion blur effect)
-    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    // Clear canvas completely (black background)
+    this.ctx.fillStyle = '#000000';
     this.ctx.fillRect(0, 0, this.width, this.height);
     
     // Draw the pulsing ring at center of screen
@@ -45,22 +45,15 @@ class SketchLoop {
     const centerY = this.height / 2;
     
     // Calculate pulse using sine wave
-    // This creates smooth breathing/pulsing effect
-    const pulseAmount = Math.sin(this.pulsePhase) * 0.3; // 0.3 = pulse magnitude
+    const pulseAmount = Math.sin(this.pulsePhase) * 0.3;
     const currentRadius = this.radius * (1 + pulseAmount);
     
-    // Draw ring (circle outline, not filled)
-    this.ctx.strokeStyle = '#333';
+    // Draw ring (white stroke, no fill)
+    this.ctx.strokeStyle = '#ffffff';
     this.ctx.lineWidth = 2;
     this.ctx.beginPath();
     this.ctx.arc(centerX, centerY, currentRadius, 0, Math.PI * 2);
     this.ctx.stroke();
-    
-    // Draw center dot for reference
-    this.ctx.fillStyle = '#333';
-    this.ctx.beginPath();
-    this.ctx.arc(centerX, centerY, 3, 0, Math.PI * 2);
-    this.ctx.fill();
   }
   
   start() {
