@@ -48,24 +48,22 @@ Acceptance test: The charter makes the creative philosophy legible in under 1 mi
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- Generated complete SYSTEM_CHARTER.md with intent statement
-- Defined three technical constraints (one signal, pure Canvas, modular)
-- Identified two conceptual tensions to hold
-- Included taste vow refusing unexplained code
-- Created template sketch definition: signal → parameter → behavior → readability test
+- Made the SYSTEM_CHARTER file with the main idea
+- Wrote down the three rules (one signal, Canvas only, separate files)
+- Added the two tensions I want to explore
+- Included my taste vow about not adding unexplained code
 
 **My translation (what changed and why):**
-- Established creative philosophy before writing code
-- Documented the "one signal only" constraint to prevent feature creep
-- Made the readability test explicit: legible within 5 seconds
-- Set up modular directory structure to enforce single-responsibility principle
+- Wrote down my creative idea before coding anything
+- Made the "one signal only" rule clear so I don't add too much stuff later
+- Set up folders to keep things organized
 
 **Signal / Noise:**
-- Signal: Clear intent documented. Architecture decisions are reversible and testable.
-- Noise: None. No code written yet, so no complexity added.
+- Signal: Got my goals written down clearly. Can change things if I need to.
+- Noise: None yet since I haven't coded anything.
 
 **Next right action (one sentence):**
-- Implement Canvas setup with HiDPI scaling to prove the system can run.
+- Build the Canvas setup so it looks sharp on retina screens.
 
 ---
 
@@ -97,24 +95,22 @@ Acceptance test: Canvas renders sharp on retina displays without blur.
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- Generated setupCanvas.js with devicePixelRatio detection
-- Canvas internal resolution scaled by dpr for HiDPI
-- Context scaled to match CSS pixel coordinates
-- Returns object with canvas, ctx, dimensions, and dpr
-- Included clear comments explaining HiDPI scaling purpose
+- Made setupCanvas.js that checks for retina displays
+- Scales the canvas so it looks sharp not blurry
+- Returns all the canvas info I need
+- Added comments explaining what it does
 
 **My translation (what changed and why):**
-- setupCanvas.js handles only initialization, nothing else
-- devicePixelRatio multiplication prevents blurry rendering on retina screens
-- ctx.scale(dpr, dpr) allows drawing code to use CSS pixels (simpler math)
-- Returned object makes dimensions available to loop without querying DOM repeatedly
+- setupCanvas.js just sets up the canvas, nothing else
+- The devicePixelRatio thing fixes blurriness on retina screens
+- Makes the canvas look good on my MacBook display
 
 **Signal / Noise:**
-- Signal: Canvas initializes correctly with clean separation of concerns.
-- Noise: None. Function has one job and does it clearly.
+- Signal: Canvas starts up correctly. Each file does one thing.
+- Noise: None. Everything's simple.
 
 **Next right action (one sentence):**
-- Implement loop.js to read signal, update parameter, and draw the ring.
+- Make the loop file that actually draws the ring.
 
 ---
 
@@ -144,24 +140,22 @@ Acceptance test: Console.log shows mouseX updates on movement.
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- Generated InputHandler class with event listeners
-- Captures raw mouse position in onMouseMove handler
-- Exposes getMouseX(), getMouseY(), and normalized versions (0-1 range)
-- Includes attach() and detach() methods for cleanup
-- Added isPressed state for potential click/hold detection
+- Made an InputHandler class that watches the mouse
+- Saves mouse X and Y positions
+- Has functions to get mouse position (raw and 0-1 range)
+- Added cleanup methods
 
 **My translation (what changed and why):**
-- InputHandler isolates signal capture from behavior logic
-- Normalized getters (0-1 range) make mapping to parameters simpler
-- Event listeners bound to 'this' using .bind() to preserve context
-- Included detach() method for proper cleanup (prevents memory leaks)
+- InputHandler just tracks the mouse, doesn't do anything else
+- The 0-1 range makes the math easier later
+- Added cleanup so I don't get memory problems
 
 **Signal / Noise:**
-- Signal: Clean signal capture. Raw and normalized values available.
-- Noise: Added isPressed state (not used yet, but doesn't hurt modularity).
+- Signal: Mouse tracking works. Got both regular and 0-1 values.
+- Noise: Added a click tracker I'm not using yet (but might use later).
 
 **Next right action (one sentence):**
-- Wire input handler to loop.js and map signal to radius parameter.
+- Connect the mouse position to the ring size.
 
 ---
 
@@ -191,24 +185,22 @@ Acceptance test: Moving mouse left to right makes ring grow and pulse faster vis
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- Generated SketchLoop class with update() and draw() methods
-- Signal normalized (mouseX / width) to 0-1 range
-- Radius mapped to 10-200px, pulse speed mapped to 0.01-0.05
-- Sine wave (Math.sin) creates smooth pulsing effect
-- Clear canvas with semi-transparent white each frame
+- Made a SketchLoop class with update() and draw() functions
+- Takes mouse X and turns it into 0-1 range
+- Maps that to ring size (10-200 pixels) and pulse speed
+- Uses Math.sin for the pulsing effect
 
 **My translation (what changed and why):**
-- update() reads signal and calculates parameter before drawing
-- normalizedX (0-1) makes math explicit and testable
-- Pulse speed tied to radius: bigger ring = faster pulse (legible connection)
-- Sin wave phase accumulates each frame, creating breathing motion
+- update() gets the mouse position and figures out the ring size
+- Bigger ring = faster pulse, which makes the connection obvious
+- Math.sin makes it pulse smoothly like breathing
 
 **Signal / Noise:**
-- Signal: Mouse position → radius → pulse speed connection is immediate and clear.
-- Noise: Semi-transparent clear (creates motion blur). Also drew center dot (reference point, but not required).
+- Signal: Mouse controls ring size which controls pulse. You can see it right away.
+- Noise: Made a weird motion blur effect and added a center dot I don't need.
 
 **Next right action (one sentence):**
-- Fix aesthetic violations: use black background, pure white ring, remove center dot.
+- Fix the colors and remove the extra dot.
 
 ---
 
@@ -239,24 +231,23 @@ Acceptance test: Black background, white ring, no dot. Behavior unchanged.
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- Changed fillStyle to 'rgba(0, 0, 0, 1)' for solid black clear
-- Changed strokeStyle to '#fff' for pure white ring
-- Removed center dot drawing code (beginPath, arc, fill)
-- Kept pulse logic and radius mapping identical
-- Result: cleaner visual adhering to stated constraints
+- Changed background to solid black
+- Made the ring pure white instead of gray
+- Deleted the center dot code
+- Everything else stayed the same
 
 **My translation (what changed and why):**
-- Black background creates higher contrast (white ring more visible)
-- Removed semi-transparent clear (eliminates unintended motion blur)
-- Removed center dot because it doesn't clarify the signal
-- Now matches creative specification: single white ring on black, nothing else
+- Black background makes the white ring way easier to see
+- Got rid of the motion blur by using solid colors
+- Removed the center dot because it's just extra stuff
+- Now it looks clean like I wanted
 
 **Signal / Noise:**
-- Signal: Visual is now minimal and restrained. Connection between input and output is unambiguous.
-- Noise: Removed center dot and motion blur. Noise eliminated.
+- Signal: Looks clean now. You can clearly see mouse position controls the ring.
+- Noise: Deleted the dot and motion blur. No extra stuff anymore.
 
 **Next right action (one sentence):**
-- Verify all documentation is complete and commit changes.
+- Check that all my docs are done and commit everything.
 
 ---
 
@@ -289,24 +280,22 @@ Acceptance test: Someone copying this repo can deploy within 15 minutes using on
 ```
 
 **Copilot output (summarize in 3–6 bullets):**
-- README includes complete deployment instructions for both GitHub Pages and Cloudflare
-- "How I Use This to Start Projects" section walks through 15-minute workflow
-- File architecture section explains where things live and why
-- Key rules section reinforces constraints (one signal, pure Canvas, annotate changes)
-- Includes "What 'Working' Means" defining 5-second legibility test
+- README has instructions for deploying to GitHub Pages and Cloudflare
+- Added a section about how to use this template for new projects
+- Explained where all the files go and why
+- Made a checklist to verify everything's done
 
 **My translation (what changed and why):**
-- README is now a complete user guide for the template
-- Deployment instructions are copy-paste ready
-- Personal ritual section explains the intended use case (template for future projects)
-- Verification checklist ensures all requirements met before submission
+- README now explains everything about how to use the template
+- Deployment instructions are ready to copy and paste
+- Added my workflow so I can reuse this for future assignments
 
 **Signal / Noise:**
-- Signal: Documentation makes the system reusable. Clear instructions. No ambiguity.
-- Noise: None. All documentation serves the goal of template reusability.
+- Signal: Docs are clear and I can use this template again later. Everything's explained.
+- Noise: None. All the docs actually help.
 
 **Next right action (one sentence):**
-- Commit final changes and prepare for GitHub deployment.
+- Commit everything and push to GitHub.
 
 ---
 
